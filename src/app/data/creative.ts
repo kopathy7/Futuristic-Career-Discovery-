@@ -1,0 +1,227 @@
+import { Career, DomainConfig, DomainQuestion } from "./types";
+
+const skills = [
+    "UI/UX Design", "Figma", "Adobe Photoshop", "Adobe Illustrator", "Adobe XD",
+    "Sketch", "InVision", "Typography", "Color Theory", "Wireframing", "Prototyping",
+    "User Research", "Design Thinking", "Responsive Design", "Interaction Design",
+    "3D Modeling", "Blender", "Maya", "Cinema 4D", "ZBrush",
+    "Motion Graphics", "After Effects", "Premiere Pro", "Animation", "Storyboarding",
+    "Photography", "Lightroom", "Video Editing", "Sound Design",
+    "Game Design", "Unity", "Unreal Engine", "Level Design",
+    "Brand Strategy", "Logo Design", "Print Design", "Packaging Design",
+    "Interior Design", "AutoCAD", "SketchUp", "Space Planning",
+    "Fashion Design", "Pattern Making", "Textile Design", "Trend Forecasting",
+    "HTML/CSS", "JavaScript", "Creative Writing", "Communication", "Problem Solving", "Teamwork"
+];
+
+const questions: DomainQuestion[] = [
+    { question: "What type of design excites you most?", options: ["Digital / Screen Design", "Physical / Spatial Design", "Motion & Animation", "Brand & Identity"], attribute: "designType" },
+    { question: "Which tools do you enjoy working with?", options: ["Adobe Creative Suite", "Figma / Sketch", "3D Software (Blender, Maya)", "Physical materials & crafts"], attribute: "toolPreference" },
+    { question: "What work environment do you prefer?", options: ["Remote", "Office / Studio", "Hybrid", "Freelance"], attribute: "workStyle" },
+    { question: "How do you prefer to work?", options: ["Independently", "In a team", "Mix of both", "Leading a team"], attribute: "teamStyle" },
+    { question: "What motivates you most?", options: ["Financial growth", "Impact & purpose", "Learning & growth", "Work-life balance"], attribute: "motivation" },
+];
+
+const careers: Career[] = [
+    {
+        id: "art-1", domain: "creative", title: "UI/UX Designer", icon: "🎨",
+        overview: "Design intuitive, beautiful digital experiences for web and mobile applications.",
+        requiredSkills: ["UI/UX Design", "Figma", "Wireframing", "Prototyping", "User Research"],
+        optionalSkills: ["Adobe XD", "Design Thinking", "HTML/CSS", "Interaction Design"],
+        salaryRange: "$70K - $120K", demandLevel: "Very High",
+        workStyle: ["Remote", "Hybrid"], teamStyle: ["In a team", "Mix of both"], motivation: ["Impact & purpose", "Learning & growth"],
+        experienceMin: "beginner",
+        roadmap: [
+            { phase: "Design Fundamentals", duration: "2-3 months", skills: ["Color Theory", "Typography", "Layout Principles"] },
+            { phase: "UX Research & Strategy", duration: "2-3 months", skills: ["User Research", "Personas", "User Flows", "Wireframing"] },
+            { phase: "UI Design & Tools", duration: "3-4 months", skills: ["Figma", "Prototyping", "Design Systems", "Responsive Design"] },
+            { phase: "Advanced UX", duration: "2-3 months", skills: ["Interaction Design", "Usability Testing", "Accessibility", "Design Thinking"] },
+        ],
+        resources: [
+            { title: "Google UX Design Certificate", type: "course", platform: "Coursera" },
+            { title: "Don't Make Me Think", type: "book", platform: "Amazon" },
+            { title: "Figma UI Design Tutorial", type: "video", platform: "YouTube" },
+        ],
+    },
+    {
+        id: "art-2", domain: "creative", title: "Graphic Designer", icon: "🖌️",
+        overview: "Create visual content for branding, marketing, print, and digital media.",
+        requiredSkills: ["Adobe Photoshop", "Adobe Illustrator", "Typography", "Color Theory", "Logo Design"],
+        optionalSkills: ["Brand Strategy", "Print Design", "Packaging Design", "Figma"],
+        salaryRange: "$50K - $85K", demandLevel: "High",
+        workStyle: ["Remote", "Office / Studio", "Freelance"], teamStyle: ["Independently", "Mix of both"], motivation: ["Impact & purpose", "Work-life balance"],
+        experienceMin: "beginner",
+        roadmap: [
+            { phase: "Design Principles", duration: "2-3 months", skills: ["Typography", "Color Theory", "Composition"] },
+            { phase: "Adobe Suite", duration: "3-4 months", skills: ["Adobe Photoshop", "Adobe Illustrator", "InDesign"] },
+            { phase: "Branding & Identity", duration: "2-3 months", skills: ["Logo Design", "Brand Strategy", "Style Guides"] },
+            { phase: "Portfolio Building", duration: "2-3 months", skills: ["Print Design", "Digital Design", "Client Work"] },
+        ],
+        resources: [
+            { title: "Graphic Design Specialization", type: "course", platform: "Coursera / CalArts" },
+            { title: "Logo Design Love", type: "book", platform: "Amazon" },
+        ],
+    },
+    {
+        id: "art-3", domain: "creative", title: "Motion Designer", icon: "🎬",
+        overview: "Create engaging animations and motion graphics for video, film, and digital media.",
+        requiredSkills: ["Motion Graphics", "After Effects", "Animation", "Storyboarding", "Adobe Photoshop"],
+        optionalSkills: ["Premiere Pro", "Cinema 4D", "Sound Design", "Video Editing"],
+        salaryRange: "$60K - $110K", demandLevel: "High",
+        workStyle: ["Remote", "Freelance", "Hybrid"], teamStyle: ["Independently", "In a team"], motivation: ["Learning & growth", "Impact & purpose"],
+        experienceMin: "intermediate",
+        roadmap: [
+            { phase: "Animation Principles", duration: "2-3 months", skills: ["12 Principles of Animation", "Storyboarding", "Timing"] },
+            { phase: "After Effects", duration: "3-4 months", skills: ["After Effects", "Keyframing", "Expressions", "Motion Graphics"] },
+            { phase: "3D Motion", duration: "3-4 months", skills: ["Cinema 4D", "3D Animation", "Compositing"] },
+            { phase: "Professional Workflow", duration: "2-3 months", skills: ["Sound Design", "Color Grading", "Client Delivery"] },
+        ],
+        resources: [
+            { title: "School of Motion", type: "course", platform: "School of Motion" },
+            { title: "The Animator's Survival Kit", type: "book", platform: "Amazon" },
+        ],
+    },
+    {
+        id: "art-4", domain: "creative", title: "3D Artist", icon: "🧊",
+        overview: "Create 3D models, environments, and characters for games, film, and visualization.",
+        requiredSkills: ["3D Modeling", "Blender", "Texturing", "Animation"],
+        optionalSkills: ["Maya", "ZBrush", "Unity", "Unreal Engine", "Cinema 4D"],
+        salaryRange: "$60K - $120K", demandLevel: "High",
+        workStyle: ["Remote", "Office / Studio", "Hybrid"], teamStyle: ["In a team", "Mix of both"], motivation: ["Learning & growth", "Impact & purpose"],
+        experienceMin: "intermediate",
+        roadmap: [
+            { phase: "3D Basics", duration: "3-4 months", skills: ["Blender Basics", "3D Modeling", "Topology"] },
+            { phase: "Texturing & Materials", duration: "2-3 months", skills: ["UV Mapping", "Substance Painter", "PBR Materials"] },
+            { phase: "Animation & Rigging", duration: "3-4 months", skills: ["Rigging", "Animation", "Character Animation"] },
+            { phase: "Specialization", duration: "3-4 months", skills: ["Game Assets", "Environment Art", "Rendering"] },
+        ],
+        resources: [
+            { title: "Blender Donut Tutorial", type: "video", platform: "YouTube" },
+            { title: "Blender Guru Complete Course", type: "course", platform: "Blender Guru" },
+        ],
+    },
+    {
+        id: "art-5", domain: "creative", title: "Game Designer", icon: "🎮",
+        overview: "Design game mechanics, levels, and experiences using game engines and creative tools.",
+        requiredSkills: ["Game Design", "Unity", "Level Design", "Storyboarding", "Problem Solving"],
+        optionalSkills: ["Unreal Engine", "Blender", "3D Modeling", "JavaScript", "Animation"],
+        salaryRange: "$60K - $110K", demandLevel: "High",
+        workStyle: ["Office / Studio", "Hybrid", "Remote"], teamStyle: ["In a team", "Mix of both"], motivation: ["Impact & purpose", "Learning & growth"],
+        experienceMin: "intermediate",
+        roadmap: [
+            { phase: "Game Design Theory", duration: "2-3 months", skills: ["Game Mechanics", "Game Theory", "Player Psychology"] },
+            { phase: "Game Engine", duration: "4-5 months", skills: ["Unity", "C#", "Level Design", "Physics"] },
+            { phase: "Art & Sound", duration: "3-4 months", skills: ["2D/3D Art", "Animation", "Sound Design"] },
+            { phase: "Publishing", duration: "2-3 months", skills: ["Playtesting", "Marketing", "Platform Publishing"] },
+        ],
+        resources: [
+            { title: "Unity Learn", type: "course", platform: "Unity" },
+            { title: "The Art of Game Design", type: "book", platform: "Amazon" },
+        ],
+    },
+    {
+        id: "art-6", domain: "creative", title: "Interior Designer", icon: "🏠",
+        overview: "Create functional, aesthetically pleasing interior spaces for residential and commercial projects.",
+        requiredSkills: ["Interior Design", "AutoCAD", "Space Planning", "Color Theory", "3D Modeling"],
+        optionalSkills: ["SketchUp", "Adobe Photoshop", "Blender", "Typography"],
+        salaryRange: "$50K - $90K", demandLevel: "Medium",
+        workStyle: ["Office / Studio", "Hybrid", "Freelance"], teamStyle: ["Mix of both", "Independently"], motivation: ["Impact & purpose", "Work-life balance"],
+        experienceMin: "intermediate",
+        roadmap: [
+            { phase: "Design Fundamentals", duration: "3-4 months", skills: ["Color Theory", "Space Planning", "Design History"] },
+            { phase: "Technical Skills", duration: "3-4 months", skills: ["AutoCAD", "SketchUp", "3D Rendering"] },
+            { phase: "Materials & Finishes", duration: "2-3 months", skills: ["Material Selection", "Lighting Design", "Furniture Layout"] },
+            { phase: "Project Management", duration: "2-3 months", skills: ["Client Relations", "Budgeting", "Presentation"] },
+        ],
+        resources: [
+            { title: "Interior Design MasterClass", type: "course", platform: "Udemy" },
+            { title: "The Interior Design Handbook", type: "book", platform: "Amazon" },
+        ],
+    },
+    {
+        id: "art-7", domain: "creative", title: "Fashion Designer", icon: "👗",
+        overview: "Create clothing and accessory designs from concept to production.",
+        requiredSkills: ["Fashion Design", "Pattern Making", "Textile Design", "Trend Forecasting", "Adobe Illustrator"],
+        optionalSkills: ["Adobe Photoshop", "Color Theory", "Typography", "Brand Strategy"],
+        salaryRange: "$45K - $90K", demandLevel: "Medium",
+        workStyle: ["Office / Studio", "Freelance"], teamStyle: ["Independently", "In a team"], motivation: ["Impact & purpose", "Learning & growth"],
+        experienceMin: "intermediate",
+        roadmap: [
+            { phase: "Fashion Fundamentals", duration: "3-4 months", skills: ["Fashion History", "Sketching", "Color Theory"] },
+            { phase: "Pattern & Textile", duration: "3-4 months", skills: ["Pattern Making", "Draping", "Textile Design"] },
+            { phase: "Digital Design", duration: "2-3 months", skills: ["Adobe Illustrator", "CLO 3D", "Tech Packs"] },
+            { phase: "Business & Launch", duration: "2-3 months", skills: ["Trend Forecasting", "Brand Building", "Marketing"] },
+        ],
+        resources: [
+            { title: "Fashion Design Course", type: "course", platform: "Coursera" },
+            { title: "Draping: Art and Craftsmanship", type: "book", platform: "Amazon" },
+        ],
+    },
+    {
+        id: "art-8", domain: "creative", title: "Brand Strategist", icon: "💎",
+        overview: "Develop brand identities, positioning strategies, and visual messaging for companies.",
+        requiredSkills: ["Brand Strategy", "Logo Design", "Adobe Illustrator", "Communication", "Creative Writing"],
+        optionalSkills: ["Figma", "Adobe Photoshop", "Typography", "User Research"],
+        salaryRange: "$65K - $110K", demandLevel: "High",
+        workStyle: ["Remote", "Hybrid", "Freelance"], teamStyle: ["Leading a team", "Mix of both"], motivation: ["Impact & purpose", "Financial growth"],
+        experienceMin: "intermediate",
+        roadmap: [
+            { phase: "Brand Foundations", duration: "2-3 months", skills: ["Brand Theory", "Market Research", "Competitive Analysis"] },
+            { phase: "Visual Identity", duration: "3-4 months", skills: ["Logo Design", "Typography", "Color Systems"] },
+            { phase: "Strategy & Messaging", duration: "2-3 months", skills: ["Brand Voice", "Positioning", "Storytelling"] },
+            { phase: "Brand Management", duration: "2-3 months", skills: ["Brand Guidelines", "Campaign Strategy", "Analytics"] },
+        ],
+        resources: [
+            { title: "Building a StoryBrand", type: "book", platform: "Amazon" },
+            { title: "Brand Strategy Course", type: "course", platform: "Skillshare" },
+        ],
+    },
+    {
+        id: "art-9", domain: "creative", title: "Photographer", icon: "📸",
+        overview: "Capture and edit images for commercial, editorial, and artistic purposes.",
+        requiredSkills: ["Photography", "Lightroom", "Adobe Photoshop", "Color Theory", "Composition"],
+        optionalSkills: ["Video Editing", "Premiere Pro", "Storyboarding", "Creative Writing"],
+        salaryRange: "$40K - $80K", demandLevel: "Medium",
+        workStyle: ["Freelance", "Hybrid"], teamStyle: ["Independently", "Mix of both"], motivation: ["Work-life balance", "Impact & purpose"],
+        experienceMin: "beginner",
+        roadmap: [
+            { phase: "Camera & Exposure", duration: "2-3 months", skills: ["Camera Operations", "Exposure Triangle", "Composition"] },
+            { phase: "Lighting", duration: "2-3 months", skills: ["Natural Light", "Studio Lighting", "Color Temperature"] },
+            { phase: "Post-Production", duration: "2-3 months", skills: ["Lightroom", "Adobe Photoshop", "Color Grading"] },
+            { phase: "Business & Portfolio", duration: "2-3 months", skills: ["Portfolio Building", "Client Management", "Marketing"] },
+        ],
+        resources: [
+            { title: "Photography MasterClass", type: "course", platform: "Udemy" },
+            { title: "Understanding Exposure", type: "book", platform: "Amazon" },
+        ],
+    },
+    {
+        id: "art-10", domain: "creative", title: "Illustrator", icon: "✏️",
+        overview: "Create original artwork and illustrations for publishing, advertising, and digital media.",
+        requiredSkills: ["Adobe Illustrator", "Adobe Photoshop", "Typography", "Color Theory", "Creative Writing"],
+        optionalSkills: ["Figma", "Animation", "Storyboarding", "Print Design"],
+        salaryRange: "$45K - $85K", demandLevel: "Medium",
+        workStyle: ["Remote", "Freelance"], teamStyle: ["Independently", "Mix of both"], motivation: ["Impact & purpose", "Work-life balance"],
+        experienceMin: "beginner",
+        roadmap: [
+            { phase: "Drawing Fundamentals", duration: "3-4 months", skills: ["Anatomy", "Perspective", "Sketching"] },
+            { phase: "Digital Tools", duration: "3-4 months", skills: ["Adobe Illustrator", "Procreate", "Wacom/iPad"] },
+            { phase: "Style Development", duration: "2-3 months", skills: ["Style Exploration", "Color Theory", "Composition"] },
+            { phase: "Professional Work", duration: "2-3 months", skills: ["Client Projects", "Portfolio", "Pricing"] },
+        ],
+        resources: [
+            { title: "Illustration Specialization", type: "course", platform: "Coursera / CalArts" },
+            { title: "Color and Light", type: "book", platform: "Amazon" },
+        ],
+    },
+];
+
+export const creativeDomain: DomainConfig = {
+    id: "creative",
+    title: "Art & Design",
+    description: "Design, Art, Content Creation",
+    gradient: "from-pink-500 to-orange-500",
+    skills,
+    questions,
+    careers,
+};

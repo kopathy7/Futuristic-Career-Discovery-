@@ -1,0 +1,226 @@
+import { Career, DomainConfig, DomainQuestion } from "./types";
+
+const skills = [
+    "Biology", "Chemistry", "Anatomy", "Physiology", "Pharmacology",
+    "Medical Terminology", "Patient Care", "Clinical Research", "Epidemiology",
+    "Biostatistics", "Public Health", "Health Informatics", "EHR Systems",
+    "Medical Imaging", "Radiology", "Laboratory Skills", "Microbiology",
+    "Genetics", "Neuroscience", "Immunology", "Surgery Basics",
+    "Physical Therapy", "Occupational Therapy", "Nutrition", "Dietetics",
+    "Psychology", "Counseling", "CBT", "Mental Health Assessment",
+    "Biomedical Engineering", "Medical Devices", "Biomechanics",
+    "Data Analysis", "Python", "SQL", "Machine Learning",
+    "Communication", "Problem Solving", "Leadership", "Teamwork", "Empathy",
+    "First Aid", "CPR", "Emergency Medicine", "Pediatrics", "Geriatrics"
+];
+
+const questions: DomainQuestion[] = [
+    { question: "What area of healthcare interests you most?", options: ["Direct Patient Care", "Research & Lab Work", "Health Technology", "Public Health & Policy"], attribute: "healthcareArea" },
+    { question: "Do you prefer working with patients directly?", options: ["Yes, hands-on patient care", "Partially, with some patient interaction", "No, prefer behind-the-scenes work", "Administrative / management role"], attribute: "patientInteraction" },
+    { question: "What work environment do you prefer?", options: ["Hospital / Clinic", "Research Lab", "Remote / Office", "Community / Field Work"], attribute: "workStyle" },
+    { question: "How do you prefer to work?", options: ["Independently", "In a team", "Mix of both", "Leading a team"], attribute: "teamStyle" },
+    { question: "What motivates you most?", options: ["Financial growth", "Impact & purpose", "Learning & growth", "Work-life balance"], attribute: "motivation" },
+];
+
+const careers: Career[] = [
+    {
+        id: "health-1", domain: "healthcare", title: "Doctor (MBBS/MD)", icon: "🩺",
+        overview: "Diagnose and treat patients, prescribe medications, and provide preventive care.",
+        requiredSkills: ["Biology", "Anatomy", "Physiology", "Patient Care", "Medical Terminology"],
+        optionalSkills: ["Surgery Basics", "Pharmacology", "Pediatrics", "Geriatrics", "Communication"],
+        salaryRange: "$200K - $350K", demandLevel: "Very High",
+        workStyle: ["Hospital / Clinic"], teamStyle: ["In a team", "Leading a team"], motivation: ["Impact & purpose", "Financial growth"],
+        experienceMin: "expert",
+        roadmap: [
+            { phase: "Pre-Med Sciences", duration: "2-3 years", skills: ["Biology", "Chemistry", "Anatomy", "Physiology"] },
+            { phase: "Medical School", duration: "4 years", skills: ["Clinical Rotations", "Pharmacology", "Pathology"] },
+            { phase: "Residency", duration: "3-7 years", skills: ["Specialization", "Patient Management", "Surgery"] },
+            { phase: "Practice / Fellowship", duration: "1-3 years", skills: ["Independent Practice", "Research", "Teaching"] },
+        ],
+        resources: [
+            { title: "Khan Academy MCAT Prep", type: "course", platform: "Khan Academy" },
+            { title: "Harrison's Principles of Internal Medicine", type: "book", platform: "McGraw-Hill" },
+        ],
+    },
+    {
+        id: "health-2", domain: "healthcare", title: "Registered Nurse", icon: "👩‍⚕️",
+        overview: "Provide and coordinate patient care, educate patients about health conditions.",
+        requiredSkills: ["Patient Care", "Medical Terminology", "First Aid", "CPR", "Communication"],
+        optionalSkills: ["Pharmacology", "Anatomy", "Empathy", "Emergency Medicine", "Teamwork"],
+        salaryRange: "$60K - $100K", demandLevel: "Very High",
+        workStyle: ["Hospital / Clinic"], teamStyle: ["In a team", "Mix of both"], motivation: ["Impact & purpose", "Work-life balance"],
+        experienceMin: "beginner",
+        roadmap: [
+            { phase: "Nursing Fundamentals", duration: "1-2 years", skills: ["Anatomy", "Physiology", "Patient Care"] },
+            { phase: "Clinical Training", duration: "1-2 years", skills: ["Clinical Rotations", "Pharmacology", "First Aid"] },
+            { phase: "NCLEX Certification", duration: "3-6 months", skills: ["NCLEX Prep", "Licensure", "Specialization"] },
+            { phase: "Specialization", duration: "1-2 years", skills: ["ICU", "ER", "Pediatrics", "Oncology"] },
+        ],
+        resources: [
+            { title: "NCLEX-RN Prep", type: "course", platform: "Kaplan" },
+            { title: "Fundamentals of Nursing", type: "book", platform: "Elsevier" },
+        ],
+    },
+    {
+        id: "health-3", domain: "healthcare", title: "Pharmacist", icon: "💊",
+        overview: "Dispense medications, advise on drug interactions, and ensure pharmaceutical safety.",
+        requiredSkills: ["Pharmacology", "Chemistry", "Patient Care", "Medical Terminology", "Communication"],
+        optionalSkills: ["Biology", "Laboratory Skills", "Data Analysis", "Empathy"],
+        salaryRange: "$100K - $140K", demandLevel: "High",
+        workStyle: ["Hospital / Clinic", "Office"], teamStyle: ["Mix of both", "Independently"], motivation: ["Work-life balance", "Impact & purpose"],
+        experienceMin: "advanced",
+        roadmap: [
+            { phase: "Pre-Pharmacy", duration: "2 years", skills: ["Chemistry", "Biology", "Math", "Physics"] },
+            { phase: "Pharmacy School", duration: "4 years", skills: ["Pharmacology", "Pharmacokinetics", "Drug Interactions"] },
+            { phase: "Residency", duration: "1-2 years", skills: ["Clinical Pharmacy", "Patient Counseling"] },
+            { phase: "Licensure", duration: "3-6 months", skills: ["NAPLEX", "State Licensure"] },
+        ],
+        resources: [
+            { title: "Pharmacy Times CE", type: "course", platform: "Pharmacy Times" },
+            { title: "Goodman & Gilman's", type: "book", platform: "McGraw-Hill" },
+        ],
+    },
+    {
+        id: "health-4", domain: "healthcare", title: "Biomedical Engineer", icon: "🔬",
+        overview: "Design medical devices, prosthetics, and healthcare technology solutions.",
+        requiredSkills: ["Biomedical Engineering", "Medical Devices", "Biomechanics", "Biology", "Problem Solving"],
+        optionalSkills: ["Python", "Data Analysis", "Machine Learning", "3D Modeling"],
+        salaryRange: "$70K - $120K", demandLevel: "High",
+        workStyle: ["Office", "Research Lab", "Hybrid"], teamStyle: ["In a team", "Mix of both"], motivation: ["Impact & purpose", "Learning & growth"],
+        experienceMin: "intermediate",
+        roadmap: [
+            { phase: "Engineering Basics", duration: "2 years", skills: ["Physics", "Math", "Biology", "Chemistry"] },
+            { phase: "Biomedical Core", duration: "2 years", skills: ["Biomechanics", "Biomaterials", "Medical Instrumentation"] },
+            { phase: "Specialization", duration: "1-2 years", skills: ["Medical Devices", "Imaging", "Prosthetics"] },
+            { phase: "Industry / Research", duration: "1-2 years", skills: ["R&D", "Regulatory Affairs", "Clinical Trials"] },
+        ],
+        resources: [
+            { title: "Biomedical Engineering Fundamentals", type: "course", platform: "edX" },
+            { title: "Introduction to Biomedical Engineering", type: "book", platform: "Elsevier" },
+        ],
+    },
+    {
+        id: "health-5", domain: "healthcare", title: "Health Informatics Specialist", icon: "🖥️",
+        overview: "Manage and analyze health data systems to improve patient outcomes and hospital operations.",
+        requiredSkills: ["Health Informatics", "EHR Systems", "Data Analysis", "SQL", "Communication"],
+        optionalSkills: ["Python", "Machine Learning", "Biostatistics", "Epidemiology"],
+        salaryRange: "$70K - $110K", demandLevel: "Very High",
+        workStyle: ["Remote / Office", "Hybrid"], teamStyle: ["Mix of both", "In a team"], motivation: ["Impact & purpose", "Learning & growth"],
+        experienceMin: "intermediate",
+        roadmap: [
+            { phase: "Healthcare Basics", duration: "2-3 months", skills: ["Medical Terminology", "Healthcare Systems", "HIPAA"] },
+            { phase: "Data Skills", duration: "3-4 months", skills: ["SQL", "Data Analysis", "EHR Systems"] },
+            { phase: "Informatics Tools", duration: "3-4 months", skills: ["Health Informatics", "Interoperability", "HL7/FHIR"] },
+            { phase: "Advanced Analytics", duration: "2-3 months", skills: ["Python", "Machine Learning", "Predictive Analytics"] },
+        ],
+        resources: [
+            { title: "Health Informatics on MOOC", type: "course", platform: "Coursera" },
+            { title: "Health Informatics: Practical Guide", type: "book", platform: "Amazon" },
+        ],
+    },
+    {
+        id: "health-6", domain: "healthcare", title: "Physical Therapist", icon: "🦴",
+        overview: "Help patients recover mobility and manage pain through exercise and therapy techniques.",
+        requiredSkills: ["Physical Therapy", "Anatomy", "Physiology", "Patient Care", "Communication"],
+        optionalSkills: ["Biomechanics", "Empathy", "First Aid", "Nutrition"],
+        salaryRange: "$70K - $100K", demandLevel: "High",
+        workStyle: ["Hospital / Clinic", "Office"], teamStyle: ["Independently", "Mix of both"], motivation: ["Impact & purpose", "Work-life balance"],
+        experienceMin: "advanced",
+        roadmap: [
+            { phase: "Pre-PT Sciences", duration: "2-3 years", skills: ["Anatomy", "Physiology", "Kinesiology"] },
+            { phase: "DPT Program", duration: "3 years", skills: ["Physical Therapy", "Clinical Rotations", "Orthopedics"] },
+            { phase: "Licensure", duration: "3-6 months", skills: ["NPTE Exam", "State Licensing"] },
+            { phase: "Specialization", duration: "1-2 years", skills: ["Sports PT", "Geriatric PT", "Neuro PT"] },
+        ],
+        resources: [
+            { title: "DPT Program Guide", type: "course", platform: "APTA" },
+            { title: "Therapeutic Exercise", type: "book", platform: "F.A. Davis" },
+        ],
+    },
+    {
+        id: "health-7", domain: "healthcare", title: "Medical Researcher", icon: "🧬",
+        overview: "Conduct clinical and laboratory research to advance medical knowledge and treatments.",
+        requiredSkills: ["Clinical Research", "Biostatistics", "Laboratory Skills", "Biology", "Data Analysis"],
+        optionalSkills: ["Python", "Epidemiology", "Genetics", "Microbiology", "Machine Learning"],
+        salaryRange: "$70K - $120K", demandLevel: "High",
+        workStyle: ["Research Lab", "Office"], teamStyle: ["In a team", "Mix of both"], motivation: ["Impact & purpose", "Learning & growth"],
+        experienceMin: "advanced",
+        roadmap: [
+            { phase: "Research Foundations", duration: "2 years", skills: ["Biology", "Chemistry", "Statistics", "Research Methods"] },
+            { phase: "Lab Techniques", duration: "2 years", skills: ["Laboratory Skills", "Microbiology", "Genetics"] },
+            { phase: "Graduate Research", duration: "3-5 years", skills: ["Clinical Research", "Thesis", "Publications"] },
+            { phase: "Post-Doc / Industry", duration: "2-3 years", skills: ["Grant Writing", "Lead Research", "Collaboration"] },
+        ],
+        resources: [
+            { title: "Research Methods in Healthcare", type: "course", platform: "edX" },
+            { title: "Designing Clinical Research", type: "book", platform: "LWW" },
+        ],
+    },
+    {
+        id: "health-8", domain: "healthcare", title: "Public Health Analyst", icon: "🌍",
+        overview: "Analyze population health data to design interventions and inform public health policy.",
+        requiredSkills: ["Public Health", "Epidemiology", "Biostatistics", "Data Analysis", "Communication"],
+        optionalSkills: ["Python", "SQL", "Health Informatics", "Machine Learning"],
+        salaryRange: "$55K - $90K", demandLevel: "High",
+        workStyle: ["Office", "Remote / Office", "Community / Field Work"], teamStyle: ["In a team", "Mix of both"], motivation: ["Impact & purpose", "Learning & growth"],
+        experienceMin: "intermediate",
+        roadmap: [
+            { phase: "Public Health Basics", duration: "2-3 months", skills: ["Epidemiology", "Biostatistics", "Health Policy"] },
+            { phase: "Data Methods", duration: "3-4 months", skills: ["Data Analysis", "SAS/R/Python", "Survey Design"] },
+            { phase: "Specialization", duration: "3-4 months", skills: ["Infectious Disease", "Environmental Health", "Global Health"] },
+            { phase: "Policy & Practice", duration: "2-3 months", skills: ["Policy Analysis", "Program Evaluation", "Communication"] },
+        ],
+        resources: [
+            { title: "MPH Online", type: "course", platform: "Johns Hopkins / Coursera" },
+            { title: "Epidemiology Matters", type: "book", platform: "Amazon" },
+        ],
+    },
+    {
+        id: "health-9", domain: "healthcare", title: "Clinical Psychologist", icon: "🧠",
+        overview: "Assess, diagnose, and treat mental health disorders through therapy and counseling.",
+        requiredSkills: ["Psychology", "Counseling", "CBT", "Mental Health Assessment", "Communication"],
+        optionalSkills: ["Empathy", "Neuroscience", "Data Analysis", "Research Methods"],
+        salaryRange: "$70K - $120K", demandLevel: "High",
+        workStyle: ["Office", "Hybrid"], teamStyle: ["Independently", "Mix of both"], motivation: ["Impact & purpose", "Work-life balance"],
+        experienceMin: "advanced",
+        roadmap: [
+            { phase: "Psychology Degree", duration: "4 years", skills: ["Psychology", "Research Methods", "Statistics"] },
+            { phase: "Graduate Studies", duration: "5-7 years", skills: ["Clinical Training", "CBT", "Psychodiagnostics"] },
+            { phase: "Internship", duration: "1-2 years", skills: ["Supervised Practice", "Assessment", "Treatment Planning"] },
+            { phase: "Licensure", duration: "1 year", skills: ["EPPP", "State Licensing", "Continuing Education"] },
+        ],
+        resources: [
+            { title: "Abnormal Psychology", type: "course", platform: "Yale / Coursera" },
+            { title: "CBT: Basics and Beyond", type: "book", platform: "Guilford Press" },
+        ],
+    },
+    {
+        id: "health-10", domain: "healthcare", title: "Nutritionist / Dietitian", icon: "🥗",
+        overview: "Plan and recommend dietary programs to promote health and manage medical conditions.",
+        requiredSkills: ["Nutrition", "Dietetics", "Biology", "Patient Care", "Communication"],
+        optionalSkills: ["Chemistry", "Empathy", "Public Health", "Data Analysis"],
+        salaryRange: "$50K - $80K", demandLevel: "Medium",
+        workStyle: ["Hospital / Clinic", "Office", "Freelance"], teamStyle: ["Independently", "Mix of both"], motivation: ["Impact & purpose", "Work-life balance"],
+        experienceMin: "intermediate",
+        roadmap: [
+            { phase: "Nutrition Science", duration: "2-3 years", skills: ["Biology", "Chemistry", "Nutrition Basics"] },
+            { phase: "Dietetics Program", duration: "1-2 years", skills: ["Clinical Nutrition", "Food Science", "Meal Planning"] },
+            { phase: "Internship", duration: "6-12 months", skills: ["Supervised Practice", "Patient Counseling"] },
+            { phase: "Certification", duration: "3-6 months", skills: ["RD Exam", "Licensure", "Specialization"] },
+        ],
+        resources: [
+            { title: "Nutrition and Dietetics Course", type: "course", platform: "edX" },
+            { title: "Krause's Food & Nutrition", type: "book", platform: "Elsevier" },
+        ],
+    },
+];
+
+export const healthcareDomain: DomainConfig = {
+    id: "healthcare",
+    title: "Healthcare",
+    description: "Medical, Wellness, Research",
+    gradient: "from-red-500 to-pink-500",
+    skills,
+    questions,
+    careers,
+};
